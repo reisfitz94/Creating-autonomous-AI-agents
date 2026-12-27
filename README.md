@@ -1,14 +1,14 @@
 # Creating-autonomous-AI-agents
 
-A collection of prototype autonomous AI agents implemented in Python.
+A collection of experimental, human-supervised AI-agent prototypes in Python (exploring ideas related to autonomy; not autonomous or production-ready systems).
 
 ## 🧠 AI Technical Project Manager Agent
 
-This agent is designed to support engineering managers and technical program managers by analyzing project data, forecasting risks, and suggesting mitigations. It demonstrates key features:
+This agent is designed to support engineering managers and technical program managers by analyzing project data, exploring risk signals, and suggesting mitigations. It demonstrates key features:
 
 - Convert Jira tickets into technical dependency graphs
 - Identify bottlenecks using graph centrality
-- Predict sprint slippage based on velocity history
+- Explore heuristic signals that may relate to sprint slippage based on velocity history (not validated prediction)
 - Summarize risk exposure from ticket labels
 - Suggest tiered mitigation plans based on risk frequency
 - (Optional) integrate with GitHub commit velocity
@@ -29,7 +29,7 @@ python run_agent.py
 ```
 
 Additional agents live under their own packages.  For example, the anime
-selector can be invoked via its CLI and supports a live MyAnimeList search if
+selector can be invoked via its CLI and can attempt a MyAnimeList search (API/configuration dependent; not verified here) if
 ``USE_JIKAN`` is set.
 
 ```bash
@@ -213,7 +213,7 @@ A starting point for the experimental, human-supervised market/ops workflow prot
   code cannot be run and that the critique logic triggers on short or error
   outputs.
 * `/ai_safety_agent` – geocoding implementation using `geopy`/Nominatim, with
-  fallback errors.  Querying an address now works end‑to‑end and is covered by
+  fallback errors.  An address-query code path is included as a prototype; whether it works end‑to‑end and is covered by
   tests.
 * `/ai_anime_agent` – search can optionally hit the public Jikan API when
   `USE_JIKAN` is set, falling back to a local catalogue.  The CLI respects this
@@ -223,7 +223,7 @@ A starting point for the experimental, human-supervised market/ops workflow prot
   module adjusts strategy weights over time.
 * `/market_ops/db.py` – SQLite persistence for logs and strategy state, with
   helpers to save/load.
-* `/market_ops/notifications.py` – real Slack webhook and SMTP mail support
+* `/market_ops/notifications.py` – optional Slack webhook you configure yourself and SMTP mail support
   (configured via environment variables) with fallbacks to printing.
 * `/market_ops/scheduler.py` – `schedule`‑based periodic runner, now
   testable and configurable down to seconds.
