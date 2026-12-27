@@ -52,7 +52,7 @@ print(agent.offenders_within_radius(coords, 10))
 Make the repository importable and install dependencies:
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/reisfitz94/Creating-autonomous-AI-agents.git
 cd Creating-autonomous-AI-agents
 python -m pip install -e .           # editable install
 pip install -r requirements.txt      # runtime deps
@@ -356,8 +356,8 @@ Entry points (run from the repository root):
 ```bash
 python run_agent.py
 python cli.py --help
-python -m ai_anime_agent --help
-python -m ai_tpm_agent --help
+python -m ai_anime_agent.cli "naruto"
+python -m market_ops.cli --help
 python -m pytest -q              # after: python -m pip install -r requirements-dev.txt
 ```
 
