@@ -84,11 +84,11 @@ Future work includes wiring up real Jira/GitHub clients, enhancing prediction mo
 
 ## 🤖 Multi-Agent System: Data Scientist + Reviewer + Auditor
 
-A demonstration of agent orchestration where:
+> **Scope:** Experimental learning/portfolio prototypes for exploring agent orchestration. They are not autonomous systems for production use, do not act without human supervision, and integrations such as Slack/email are optional, configuration-dependent examples—not live or verified deployments. Review outputs and credentials carefully before any use.  A demonstration sketch of agent orchestration where:
 
-1. **Data Scientist** builds a predictive model
+1. **Data Scientist** sketches building a predictive model
 2. **Auditor** checks for leakage, bias, and reviews methodology
-3. **Business Reviewer** ensures alignment with KPIs
+3. **Business Reviewer** reviews alignment with KPIs
 
 This showcases multi-role reasoning and a governance mindset – excellent material for a portfolio.
 
@@ -108,7 +108,7 @@ This showcases multi-role reasoning and a governance mindset – excellent mater
 
 ### 🚀 Apex Multi-Agent Organization
 
-An ambitious reference implementation of a self-improving analytics firm. It includes:
+An experimental, human-supervised prototype sketch of a multi-agent analytics workflow (not a self-improving or autonomous firm, and not production-ready). It includes:
 
 * **Executive, Technical Lead, Data Scientist, Auditor, Risk, Deployment, Monitoring, Cost** agents
 * A coordinating **Orchestrator** with memory and simple task decomposition
@@ -201,7 +201,7 @@ MyAnimeList) and the CLI could open the selected URL in a browser.
 
 ### 📊 Market Ops Commander (MVP skeleton)
 
-A starting point for the autonomous market/ops agent described earlier.  The
+A starting point for the experimental, human-supervised market/ops workflow prototype (not autonomous in production) described earlier.  The
 `market_ops` package is structured with modular subcomponents:
 
 * `/market_ops/data` – data fetchers with optional real APIs.  `finance.py`
@@ -318,10 +318,10 @@ you need a one‑off invocation (`docker run … python -m market_ops.cli run`).
 
 Environment variables that influence behavior include:
 
-* `TWITTER_BEARER_TOKEN` – if set, real Twitter sentiment will be fetched.
-* `USE_LLM` / `OPENAI_API_KEY` – when enabled, scoring delegates to an OpenAI
+* `TWITTER_BEARER_TOKEN` – if set, the code attempts to fetch Twitter sentiment (configuration/API dependent; not verified here).
+* `USE_LLM` / `OPENAI_API_KEY` – when enabled, scoring attempts to call an OpenAI
   ChatCompletion call.  Requires network connectivity and a valid key.
-* `SLACK_WEBHOOK_URL` – incoming webhook URL for Slack notifications.
+* `SLACK_WEBHOOK_URL` – optional incoming webhook URL if you choose to configure Slack notifications yourself; no live Slack workspace is provided or verified.
 * `SMTP_SERVER`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` – SMTP details for
   email alerts.
 * `MLFLOW_TRACKING_URI` – if set and `mlflow` is installed, experiments will be
@@ -331,7 +331,7 @@ The application also uses the standard Python `logging` module.  Logs are
 printed at INFO level and, when a database path is provided, are stored in the
 `logs` table as events.
 
-The system is designed for rapid extension: hook in real data sources, plug in
+The prototype is intended as a starting point for extension: you could hook in your own data sources, plug in
 LangChain/LLM reasoning for scoring, persist results in Postgres or a vector
 DB, and add notification channels.
 
