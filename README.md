@@ -336,3 +336,29 @@ LangChain/LLM reasoning for scoring, persist results in Postgres or a vector
 DB, and add notification channels.
 
 Feel free to explore or extend the agent for your own use cases!
+
+## How to run (canonical)
+
+Prerequisites: Python 3.10+ (3.11/3.12 recommended). Optional integrations (OpenAI, Slack, SMTP, Twitter/X, MyAnimeList/Jikan, GitHub/Jira) need your own API keys/webhooks in environment variables or a local `.env` file that you do not commit; the sample/stub paths are the place to start without them. Do not commit `.venv/`, caches, `*.egg-info/`, or databases — they are git-ignored.
+
+```bash
+git clone https://github.com/reisfitz94/Creating-autonomous-AI-agents.git
+cd Creating-autonomous-AI-agents
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip install -e .       # optional: editable install from pyproject.toml
+```
+
+Entry points (run from the repository root):
+
+```bash
+python run_agent.py
+python cli.py --help
+python -m ai_anime_agent --help
+python -m ai_tpm_agent --help
+python -m pytest -q              # after: python -m pip install -r requirements-dev.txt
+```
+
+If a module has no `__main__` entry point, use its package CLI/help output above or import it from a small driver script rather than guessing a file path. Review any script before running it, especially anything that can send messages or call external APIs.
