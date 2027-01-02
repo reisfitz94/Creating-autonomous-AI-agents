@@ -1,5 +1,5 @@
 import sqlite3
-from typing import Any, Dict
+from typing import Dict
 
 
 def get_connection(db_path: str = ":memory:") -> sqlite3.Connection:
@@ -9,23 +9,19 @@ def get_connection(db_path: str = ":memory:") -> sqlite3.Connection:
 
 def init_schema(conn: sqlite3.Connection):
     c = conn.cursor()
-    c.execute(
-        """
+    c.execute("""
     CREATE TABLE IF NOT EXISTS logs (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         event TEXT,
         data TEXT
     )
-    """
-    )
-    c.execute(
-        """
+    """)
+    c.execute("""
     CREATE TABLE IF NOT EXISTS strategy (
         symbol TEXT PRIMARY KEY,
         weight REAL
     )
-    """
-    )
+    """)
     conn.commit()
 
 

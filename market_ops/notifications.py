@@ -1,7 +1,4 @@
 import os
-import json
-from typing import Any
-
 
 SlackWebhook = os.getenv("SLACK_WEBHOOK_URL")
 SMTP_SERVER = os.getenv("SMTP_SERVER")

@@ -5,7 +5,7 @@ from .orchestrator import MarketOpsCommander
 
 def run_periodic(
     interval_minutes: int = 60,
-    interval_seconds: float | None = None,
+    interval_seconds: int | None = None,
     max_cycles: int | None = None,
 ):
     moc = MarketOpsCommander()

@@ -1,5 +1,4 @@
 import argparse
-import os
 from .orchestrator import MarketOpsCommander
 from .scheduler import run_periodic
 
