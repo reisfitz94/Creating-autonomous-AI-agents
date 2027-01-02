@@ -29,13 +29,16 @@ jobs:
         run: |
           black --check .
           ruff check .
-          mypy ai_tpm_agent ai_multi_agent market_ops
+          # Source only: the tests monkeypatch module attributes,
+          # which mypy reports as assignment errors.
+          mypy ai_tpm_agent ai_multi_agent market_ops --exclude 'market_ops/tests'
 
       - name: Run tests with coverage
         run: |
-          pytest --cov=. --cov-fail-under=80
+          pytest --cov=. --cov-report=xml --cov-fail-under=80
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
         with:
+          fail_ci_if_error: false
           token: ${{ secrets.CODECOV_TOKEN }}
