@@ -2,9 +2,9 @@ from typing import Dict, Any, List
 import os
 
 try:
-    import openai
-except ImportError:
-    openai = None
+    from openai import OpenAI
+except ImportError:  # openai is optional; heuristic scoring still works
+    OpenAI = None  # type: ignore[assignment,misc]
 
 
 def simple_opportunity_score(data: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -52,19 +52,19 @@ def simple_opportunity_score(data: Dict[str, Any]) -> List[Dict[str, Any]]:
     scores.sort(key=lambda x: x["score"], reverse=True)
 
     # optionally call LLM for the final decision
-    if os.getenv("USE_LLM") and openai:
+    if os.getenv("USE_LLM") and OpenAI is not None:
         key = os.getenv("OPENAI_API_KEY")
         if key:
-            openai.api_key = key
             try:
                 llm_input = scores[:50]
                 prompt = f"Score these market opportunities and return strict JSON list with keys symbol and score:\n{llm_input}"
-                resp = openai.ChatCompletion.create(
+                client = OpenAI(api_key=key)
+                resp = client.chat.completions.create(
                     model="gpt-3.5-turbo",
                     messages=[{"role": "user", "content": prompt}],
                     max_tokens=150,
                 )
-                text = resp.choices[0].message.content.strip()
+                text = (resp.choices[0].message.content or "").strip()
                 # naive parse: expect JSON list similar to scores
                 import json
 
