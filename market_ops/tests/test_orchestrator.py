@@ -54,13 +54,18 @@ def test_llm_scoring(monkeypatch, tmp_path, capsys):
         def __init__(self, content):
             self.choices = [DummyChoice(content)]
 
-    def fake_create(**kwargs):
-        # return a JSON list string
-        return DummyResp('[{"symbol": "Z", "score": 42.0}]')
+    class DummyCompletions:
+        def create(self, **kwargs):
+            # return a JSON list string
+            return DummyResp('[{"symbol": "Z", "score": 42.0}]')
 
-    import openai
+    class DummyOpenAI:
+        def __init__(self, api_key=None):
+            self.chat = type("c", (), {"completions": DummyCompletions()})()
 
-    monkeypatch.setattr(openai.ChatCompletion, "create", fake_create)
+    from market_ops.models import scoring
+
+    monkeypatch.setattr(scoring, "OpenAI", DummyOpenAI)
 
     from market_ops.models.scoring import simple_opportunity_score
 
