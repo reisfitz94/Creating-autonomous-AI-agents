@@ -1,8 +1,8 @@
 networkx
+numpy
 pandas
 jira
 PyGithub
-pytest
 scikit-learn
 geopy
 schedule
@@ -10,7 +10,7 @@ fastapi
 uvicorn
 requests
 openai
-langchain
 tweepy
-mlflow  # optional experiment tracking
-# market ops agent may need additional packages (requests, langchain, etc.)
+yfinance
+# Optional: mlflow  # experiment tracking; imported only if installed
+# and MLFLOW_TRACKING_URI is set (market_ops/experiments/run.py)

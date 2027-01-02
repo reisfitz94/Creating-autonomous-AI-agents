@@ -1,3 +1,11 @@
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+# CI gate is correctness only (syntax errors, undefined/unused names).
+# The wider style/modernisation rule sets (UP, I, BLE, S, ...) have not
+# been adopted for this prototype codebase yet; enabling them is a
+# deliberate follow-up, not something to turn on by a ruff upgrade.
+[tool.ruff.lint]
+select = ["E9", "F"]
